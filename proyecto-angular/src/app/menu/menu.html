@@ -1,0 +1,19 @@
+@for (dish of dishes; track dish.id) {
+    <div class="card col-4 mt-5">
+        <img src="{{dish.image}}" alt="{{dish.name}}" width="500px" height="300px">
+        <div class="card-body">
+            <h4 class="card-title">{{dish.name}}</h4>
+            <p class="card-text">{{dish.description}}</p>
+            <p class="card-price">{{dish.price}} €</p>
+        </div>
+        <div class="card-footer">
+            <p>{{dish.category}}</p>
+        </div>
+        
+
+    </div>
+
+}
+
+
+

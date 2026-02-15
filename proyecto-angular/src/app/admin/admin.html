@@ -1,0 +1,60 @@
+<form class="mt-4">
+    <div class="form-group bg-primary p-3">
+        <label for="name">Nombre del plato:</label>
+        <input type="text" name="name" id="name" class="form-control" [(ngModel)]="newDish.name">
+    
+        <label for="description">Descripción:</label>
+        <input type="text" name="description" id="description" class="form-control" [(ngModel)]="newDish.description">
+    
+        <label for="price">Precio:</label>
+        <input type="number" name="price" id="price" class="form-control" [(ngModel)]="newDish.price">
+    
+    
+        <label for="category">Categoría:</label>
+        <input type="text" name="category" id="category" class="form-control" [(ngModel)]="newDish.category">
+
+        <label for="image">URL de la imagen:</label> 
+        <input type="text" name="image" id="image" class="form-control" [(ngModel)]="newDish.image">
+    </div>
+    
+     
+    
+    <button type="submit" class="btn btn-primary mt-3" (click)="onLogin()">Agregar plato</button>
+</form>
+
+@for (dish of dishes$ | async; track dish.id) {
+    <div class="card col-7 mt-5">
+        <img src="{{dish.image}}" alt="{{dish.name}}" width="500px" height="300px">
+        <div class="card-body">
+            <h4 class="card-title">{{dish.name}}</h4>
+            <p class="card-text">{{dish.description}}</p>
+            <p class="card-price">{{dish.price}} €</p>
+        </div>
+        <div class="card-footer">
+            <p>{{dish.category}}</p>
+            <button class="btn btn-danger" (click)="deleteDish(dish.id)">Eliminar</button>
+            <button class="btn btn-warning" (click)="disableDish(dish.id)" *ngIf="dish.enabled">Desactivar</button>
+            <button class="btn btn-success" (click)="enableDish(dish.id)" *ngIf="!dish.enabled">Activar</button>
+        </div>
+        <form>
+            <div class="form-group">
+                <label for="editName">Nombre:</label>
+                <input type="text" name="editName" id="editName" class="form-control" [(ngModel)]="dish.name">
+            </div>
+            <div class="form-group">
+                <label for="editDescription">Descripción:</label>
+                <input type="text" name="editDescription" id="editDescription" class="form-control" [(ngModel)]="dish.description">
+            </div>
+            <div class="form-group">
+                <label for="editPrice">Precio:</label>
+                <input type="number" name="editPrice" id="editPrice" class="form-control" [(ngModel)]="dish.price">
+            </div>
+            <button type="button" class="btn btn-success mt-2" (click)="editDish(dish)">Guardar Cambios</button>
+        </form>
+        
+
+    </div>
+}
+
+
+

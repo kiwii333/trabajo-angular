@@ -1,0 +1,11 @@
+.large-text {
+  font-size: 24px !important;
+}
+
+.gray-filter {
+  filter: grayscale(100%) !important;
+}
+
+.readable-font {
+  font-family: 'Arial', sans-serif !important;
+}
